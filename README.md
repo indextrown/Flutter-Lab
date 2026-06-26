@@ -34,3 +34,10 @@ flutter create \
 --platforms=ios,android \
 my_app
 ```
+
+## Study
+```bash
+https://docs.flutter.dev
+https://dart.dev/docs
+https://k-in.tistory.com/4
+```

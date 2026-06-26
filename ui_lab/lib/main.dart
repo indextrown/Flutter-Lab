@@ -7,28 +7,27 @@ void main() {
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
-  // This widget is the root of your application.
+  // 이 위젯은 애플리케이션의 최상위 위젯입니다.
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Flutter Demo',
       theme: ThemeData(
-        // This is the theme of your application.
+        // 애플리케이션의 테마를 설정합니다.
         //
-        // TRY THIS: Try running your application with "flutter run". You'll see
-        // the application has a purple toolbar. Then, without quitting the app,
-        // try changing the seedColor in the colorScheme below to Colors.green
-        // and then invoke "hot reload" (save your changes or press the "hot
-        // reload" button in a Flutter-supported IDE, or press "r" if you used
-        // the command line to start the app).
+        // 직접 해보기: "flutter run"으로 앱을 실행해 보세요. 보라색 툴바가
+        // 표시됩니다. 앱을 종료하지 않은 상태에서 아래 colorScheme의
+        // seedColor를 Colors.green으로 바꾼 뒤 "hot reload"를 실행해 보세요.
+        // 변경 사항을 저장하거나 Flutter를 지원하는 IDE의 hot reload 버튼을
+        // 누르거나, 명령줄에서 앱을 실행했다면 "r" 키를 누르면 됩니다.
         //
-        // Notice that the counter didn't reset back to zero; the application
-        // state is not lost during the reload. To reset the state, use hot
-        // restart instead.
+        // 카운터가 0으로 초기화되지 않는 점을 확인할 수 있습니다. reload 중에도
+        // 애플리케이션 상태는 유지됩니다. 상태까지 초기화하려면 hot restart를
+        // 사용하세요.
         //
-        // This works for code too, not just values: Most code changes can be
-        // tested with just a hot reload.
-        colorScheme: .fromSeed(seedColor: Colors.deepPurple),
+        // 이 방식은 값뿐 아니라 코드 변경에도 적용됩니다. 대부분의 코드 변경은
+        // hot reload만으로 바로 확인할 수 있습니다.
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
       home: const MyHomePage(title: 'Flutter Demo Home Page'),
     );
@@ -38,14 +37,12 @@ class MyApp extends StatelessWidget {
 class MyHomePage extends StatefulWidget {
   const MyHomePage({super.key, required this.title});
 
-  // This widget is the home page of your application. It is stateful, meaning
-  // that it has a State object (defined below) that contains fields that affect
-  // how it looks.
+  // 이 위젯은 애플리케이션의 홈 페이지입니다. 상태를 가지는 StatefulWidget이며,
+  // 아래에 정의된 State 객체가 화면에 영향을 주는 값을 관리합니다.
 
-  // This class is the configuration for the state. It holds the values (in this
-  // case the title) provided by the parent (in this case the App widget) and
-  // used by the build method of the State. Fields in a Widget subclass are
-  // always marked "final".
+  // 이 클래스는 State에 전달되는 설정 값을 담습니다. 여기서는 부모 위젯인 App이
+  // 전달한 title 값을 보관하고, State의 build 메서드에서 사용합니다.
+  // Widget 하위 클래스의 필드는 항상 "final"로 선언합니다.
 
   final String title;
 
@@ -58,50 +55,45 @@ class _MyHomePageState extends State<MyHomePage> {
 
   void _incrementCounter() {
     setState(() {
-      // This call to setState tells the Flutter framework that something has
-      // changed in this State, which causes it to rerun the build method below
-      // so that the display can reflect the updated values. If we changed
-      // _counter without calling setState(), then the build method would not be
-      // called again, and so nothing would appear to happen.
+      // setState를 호출하면 Flutter 프레임워크에 이 State가 변경되었다고 알리고,
+      // 그 결과 아래 build 메서드가 다시 실행되어 화면에 변경된 값이 반영됩니다.
+      // setState 없이 _counter만 바꾸면 build가 다시 호출되지 않아 화면에는
+      // 아무 변화가 없는 것처럼 보입니다.
       _counter++;
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    // This method is rerun every time setState is called, for instance as done
-    // by the _incrementCounter method above.
+    // 이 메서드는 위의 _incrementCounter처럼 setState가 호출될 때마다 다시 실행됩니다.
     //
-    // The Flutter framework has been optimized to make rerunning build methods
-    // fast, so that you can just rebuild anything that needs updating rather
-    // than having to individually change instances of widgets.
+    // Flutter 프레임워크는 build 메서드를 빠르게 다시 실행할 수 있도록
+    // 최적화되어 있어서, 필요한 부분을 다시 빌드하는 방식으로 화면을 갱신할 수
+    // 있습니다.
     return Scaffold(
       appBar: AppBar(
-        // TRY THIS: Try changing the color here to a specific color (to
-        // Colors.amber, perhaps?) and trigger a hot reload to see the AppBar
-        // change color while the other colors stay the same.
+        // 직접 해보기: 이 색상을 Colors.amber 같은 특정 색으로 바꾼 뒤
+        // hot reload를 실행해 보세요. 다른 색상은 그대로 두고 AppBar 색만
+        // 바뀌는 것을 확인할 수 있습니다.
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        // Here we take the value from the MyHomePage object that was created by
-        // the App.build method, and use it to set our appbar title.
+        // App.build 메서드에서 생성한 MyHomePage 객체의 값을 가져와
+        // appBar 제목으로 사용합니다.
         title: Text(widget.title),
       ),
       body: Center(
-        // Center is a layout widget. It takes a single child and positions it
-        // in the middle of the parent.
+        // Center는 하나의 child를 받아 부모의 가운데에 배치하는 레이아웃 위젯입니다.
         child: Column(
-          // Column is also a layout widget. It takes a list of children and
-          // arranges them vertically. By default, it sizes itself to fit its
-          // children horizontally, and tries to be as tall as its parent.
+          // Column도 레이아웃 위젯이며, 여러 child를 세로 방향으로 배치합니다.
+          // 기본적으로 가로로는 child 크기에 맞추고, 세로로는 부모 높이를 최대한
+          // 채우려고 동작합니다.
           //
-          // Column has various properties to control how it sizes itself and
-          // how it positions its children. Here we use mainAxisAlignment to
-          // center the children vertically; the main axis here is the vertical
-          // axis because Columns are vertical (the cross axis would be
-          // horizontal).
+          // Column에는 자신의 크기와 child 배치를 제어하는 여러 속성이 있습니다.
+          // 여기서는 mainAxisAlignment를 사용해 child들을 세로 방향 기준으로
+          // 가운데 정렬합니다. Column의 주 축은 세로축이고, 교차 축은 가로축입니다.
           //
-          // TRY THIS: Invoke "debug painting" (choose the "Toggle Debug Paint"
-          // action in the IDE, or press "p" in the console), to see the
-          // wireframe for each widget.
+          // 직접 해보기: "debug painting"을 켜 보세요. IDE의
+          // "Toggle Debug Paint" 기능을 사용하거나 콘솔에서 "p"를 누르면
+          // 각 위젯의 와이어프레임을 볼 수 있습니다.
           mainAxisAlignment: .center,
           children: [
             const Text('You have pushed the button this many times:'),
